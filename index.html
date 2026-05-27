@@ -1,0 +1,769 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>사우나 인스타 TOP 10 갤러리 · docsauna / mondaysauna / saunasim</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    background: #fafafa;
+    color: #262626;
+    line-height: 1.5;
+  }
+  .container { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+  h1.title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .subtitle { color: #8e8e8e; font-size: 14px; margin-bottom: 32px; }
+  .nav {
+    display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .nav a {
+    padding: 8px 16px; background: #fff; border: 1px solid #dbdbdb;
+    border-radius: 24px; text-decoration: none; color: #262626; font-weight: 600;
+    font-size: 14px; transition: all 0.15s;
+  }
+  .nav a:hover { background: #262626; color: #fff; }
+  .account-section { margin-bottom: 64px; }
+  .profile {
+    display: flex; gap: 24px; align-items: flex-start;
+    padding: 24px; background: #fff; border-radius: 12px; margin-bottom: 20px;
+    border: 1px solid #efefef;
+  }
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+    border: 3px solid #efefef;
+  }
+  .profile-meta { flex: 1; min-width: 0; }
+  .profile-meta h2 { font-size: 22px; font-weight: 700; }
+  .fullname { color: #262626; font-weight: 500; margin: 4px 0 8px; }
+  .stats {
+    display: flex; gap: 20px; font-size: 14px; color: #555;
+    margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .stats b { color: #262626; }
+  .bio {
+    font-size: 14px; color: #555; white-space: pre-wrap;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #fff; border: 1px solid #dbdbdb; border-radius: 12px;
+    overflow: hidden; position: relative;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+  .rank {
+    position: absolute; top: 12px; left: 12px; z-index: 10;
+    background: rgba(0,0,0,0.75); color: #fff; padding: 4px 12px;
+    border-radius: 16px; font-weight: 700; font-size: 13px;
+    backdrop-filter: blur(4px);
+  }
+  .media {
+    position: relative; width: 100%; aspect-ratio: 1; background: #000;
+    overflow: hidden;
+  }
+  .media img, .media video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .carousel {
+    width: 100%; height: 100%; display: flex; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: thin;
+  }
+  .carousel img, .carousel video {
+    flex: 0 0 100%; scroll-snap-align: start;
+  }
+  .badge {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(0,0,0,0.65); color: #fff; padding: 4px 10px;
+    border-radius: 12px; font-size: 11px; backdrop-filter: blur(4px);
+  }
+  .badge-video { background: rgba(228,64,95,0.9); }
+  .meta { padding: 14px; }
+  .metrics {
+    display: flex; gap: 14px; font-size: 14px; font-weight: 600;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .metric { color: #262626; }
+  .metric.likes { color: #ed4956; }
+  .metric.date { color: #8e8e8e; font-weight: 400; margin-left: auto; }
+  .caption {
+    font-size: 13px; color: #262626; line-height: 1.5;
+    max-height: 6em; overflow: hidden; position: relative;
+    margin-bottom: 12px;
+  }
+  .caption::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1.5em; background: linear-gradient(transparent, #fff);
+    pointer-events: none;
+  }
+  .tag { color: #00376b; font-weight: 500; }
+  .footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 10px; border-top: 1px solid #efefef; font-size: 12px;
+  }
+  .owner { color: #8e8e8e; font-weight: 500; }
+  .link { color: #0095f6; text-decoration: none; font-weight: 600; }
+  .link:hover { text-decoration: underline; }
+  .notice {
+    background: #fff8e1; border: 1px solid #ffe082; padding: 12px 16px;
+    border-radius: 8px; font-size: 13px; margin-bottom: 24px;
+    color: #6d4c00;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1 class="title">🧖 사우나 인스타 TOP 10 갤러리</h1>
+  <div class="subtitle">좋아요 + 댓글 합산 기준 · 2026-05-27 수집 · 출처 Apify (apify/instagram-scraper)</div>
+  <div class="notice">
+    ✓ 모든 미디어는 <code>images/</code> 폴더에 로컬 다운로드되어 임베드됩니다. HTML 파일과 함께 폴더를 보관/이동하세요. 일부 미디어가 깨지면 카드 하단의 "원본 보기 ↗"로 인스타에서 직접 확인할 수 있습니다.
+  </div>
+  <nav class="nav">
+    <a href="#docsauna">@docsauna</a>
+    <a href="#mondaysauna">@mondaysauna</a>
+    <a href="#saunasim">@saunasim</a>
+  </nav>
+  
+<section class="account-section" id="docsauna">
+  
+<header class="profile">
+  <img class="avatar" src="images/aef2689879a224ba.jpg" alt="" loading="lazy">
+  <div class="profile-meta">
+    <h2>@docsauna</h2>
+    <div class="fullname">닥터사우나</div>
+    <div class="stats">
+      <span>👥 팔로워 <b>3.2만</b></span>
+      <span>📊 분석 게시물 <b>30건</b></span>
+      <span>❤️ 평균 좋아요 <b>787</b></span>
+    </div>
+    <p class="bio">🇫🇮핀란드식 사우나 매니아 닥사. 한국에도 새로운 웰니스 &amp; 소셜 사우나 문화를 전파하고 싶습니다! 🙏<br>🧐 건강한 삶을 위한 과학적 인사이트<br>♨ 토토노이를 위한 나만의 사우나 루틴 찾기</p>
+  </div>
+</header>
+
+  <div class="grid">
+    
+<article class="card">
+  <div class="rank">#1</div>
+  <div class="media"><div class="carousel"><img src="images/8cad22c8b5154530.jpg" loading="lazy" alt=""><img src="images/9c1b25ed40fff70d.jpg" loading="lazy" alt=""><img src="images/d019b429985e01e6.jpg" loading="lazy" alt=""><img src="images/cfe9d118b2a564b4.jpg" loading="lazy" alt=""><img src="images/4939441d60cba284.jpg" loading="lazy" alt=""><img src="images/3146d5f65d8788fb.jpg" loading="lazy" alt=""><img src="images/05d0df73a408d3bb.jpg" loading="lazy" alt=""><img src="images/37c6dd25f48267e6.jpg" loading="lazy" alt=""><img src="images/3abcc0aff07599d0.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 9장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 6.2k</span>
+      <span class="metric">💬 61</span>
+      
+      <span class="metric date">2026-01-12</span>
+    </div>
+    <div class="caption">사우나 전문 큐레이터 닥터사우나(@docsauna)가 전개하는 국내 유일의 사우나 라이프스타일 브랜드 ‘사사사’(@sasasakorea)가 한국에서 꼭 가봐야 할 사우나 12곳을 선정했습니다.♨️ 로컬·웰니스·엔터테인먼트, 세 가지 테마로 구성돼 취향에 맞춰 골라 즐길 수 있는 점이 특징인데요. 사우나 취향 확실한 친구에게 이 리스트를 공유해 주세요.☑️<br><br>📌 스파디움24 장소 정정합니다<br>📍경기도 남양주시 다산순환로 20 다산 현 대프리미어캠퍼스 C동 B1<br><br>📸 게티이미지 / @sasasakorea / 각 찜질방 공식 웹사이트</div>
+    <div class="footer">
+      <span class="owner">@_tripgoing</span>
+      <a class="link" href="https://www.instagram.com/p/DTZYl6iE9Zm/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#2</div>
+  <div class="media"><div class="carousel"><img src="images/e3d0a81100d8f15b.jpg" loading="lazy" alt=""><img src="images/1f9b546216aae9a1.jpg" loading="lazy" alt=""><img src="images/8b7a776debf2ee16.jpg" loading="lazy" alt=""><img src="images/974545d39b897494.jpg" loading="lazy" alt=""><img src="images/64e20d369e153dec.jpg" loading="lazy" alt=""><img src="images/065d6268c1b231b4.jpg" loading="lazy" alt=""><img src="images/914d1a85ea15203f.jpg" loading="lazy" alt=""><img src="images/ccf7cce0817a866a.jpg" loading="lazy" alt=""><img src="images/7dc28eefb1125ea2.jpg" loading="lazy" alt=""><img src="images/0e86a65f1fbf5022.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 10장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 6.1k</span>
+      <span class="metric">💬 132</span>
+      
+      <span class="metric date">2025-12-12</span>
+    </div>
+    <div class="caption">퇴근 후 찌뿌둥한 몸을 뜨겁게 녹여 줄 강남의 사우나 5곳을 소개합니다 ♨️<br><br>찜질방을 제외하고 누구나 편하게 이용할 수 있는 목욕탕, 사우나실 기준으로 강남에서 사랑받는 사우나 다섯 곳을 정리했습니다. 온도, 청결, 휴식 시설, 사우나 시퀀스의 완성도까지 닥사가 직접 경험해 보고 꼼꼼히 추렸는데요. 혼자만 알고 싶은 곳도 있고, 누구나 고개를 끄덕일 법한 유명한 곳도 있습니다. 강남에서 사우나를 찾는다면 이번 리스트를 참고해 보세요! <br><br>📍 5위. 삼호 궁전 사우나<br>서울 서초구 논현로 87<br><br>📍 4위. 클럽 케이 서울 <br>서울 강남구 선릉로 524 지하 1층, 2층<br><br>📍 3위. 오라카이 청계산<br>서울 서초구 청계산로9길 1-7 지하1층<br><br>📍 2위. 더 메디스파<br>서울 서초구 강남대로107길 6 리버사이드호텔<br><br>📍 1위. 프리마 스파<br>서울 강남구 도산대로102길 10<br><br>더 많은 사우나, 온천, 스파 추천이 궁금하다면 @docsauna 를 팔로우하세요!<br><br>📷 각 업체 웹사이트, MANTANWEB (일본 드라마 사도)<br><br><span class="tag">#사우나</span> <span class="tag">#찜질방</span> <span class="tag">#목욕탕</span> <span class="tag">#닥터사우나</span></div>
+    <div class="footer">
+      <span class="owner">@docsauna</span>
+      <a class="link" href="https://www.instagram.com/p/DSKFGgWk1pf/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#3</div>
+  <div class="media"><video src="images/a34bbf43a8d55bd0.mp4" controls preload="metadata" playsinline></video><div class="badge badge-video">▶ Reel/Video</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 5.0k</span>
+      <span class="metric">💬 213</span>
+      <span class="metric">▶ 68.4만</span>
+      <span class="metric date">2025-07-25</span>
+    </div>
+    <div class="caption">사우나는 매우 효과적인 독소 배출 수단입니다. 특히 운동에서 나는 수분 99% 땀과 달리 사우나를 통해 아포크린샘에서 나오는 땀은 훨씬 기름집니다. 직접 사우나 속에서 땀을 만저보시면 바로 차이가 느껴지실거에요!! 💦<br><br>*실제로 체내 불순물 농도가 높아진 걸프전 군인이나 9/11테러 구조 요원 치료법으로 시행 되어 매우 큰 효과를 거둔 기록이 있습니다. 다음엔 이 내용도 더 자세히 다뤄볼게요!! 받아보려면 @docsauna 팔로우!<br><br>영상 속 인물은 다수의 건강 저서로 유명한 Dr. Raymond Francis  입니다. <br><br><span class="tag">#사우나</span> <span class="tag">#건강</span> <span class="tag">#웰니스</span> <span class="tag">#찜질방</span> <span class="tag">#독소</span> <span class="tag">#독소제거</span></div>
+    <div class="footer">
+      <span class="owner">@docsauna</span>
+      <a class="link" href="https://www.instagram.com/p/DMgpzwFzp7r/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#4</div>
+  <div class="media"><div class="carousel"><img src="images/71df8eef518b26ab.jpg" loading="lazy" alt=""><img src="images/43ef131f9e816383.jpg" loading="lazy" alt=""><img src="images/b4c6f0ec27cbced6.jpg" loading="lazy" alt=""><img src="images/80e223718c876b92.jpg" loading="lazy" alt=""><img src="images/3b60c3c493d3b718.jpg" loading="lazy" alt=""><img src="images/f2675a14e593e1af.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 6장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 1.2k</span>
+      <span class="metric">💬 7</span>
+      
+      <span class="metric date">2026-05-02</span>
+    </div>
+    <div class="caption">사우나 회사에 투자했습니다. @sasasakorea <br><br>AI가 일상의 모든 것을 효율화할수록, 사람들은 오히려 비효율적인 시간을 갈망하게 될 것이라고 생각합니다. 아무것도 하지 않아도 되는 시간, 핸드폰을 내려놓고 땀을 흘리며 옆 사람과 대화를 나누는 시간. 그 추억과 시간과 기억을 만들어주는 비즈니스. 그 시장이 커질 것이라 믿고, 커져야 한다고 믿고, 더 많은 사람들이 행복해지는 사업이 늘어나야 한다고 믿습니다. 그래서 투자했습니다.<br><br>한국의 목욕탕 문화는 아직 1차원적입니다. 씻는 곳입니다. 반면 북유럽과 일본에서 사우나는 이미 소셜링의 공간입니다. 땀을 흘리고, 쉬고, 대화를 나누고, 사람들과 연결되는 곳입니다. 삶의 에너지를 빼고 다시 채우는 문화입니다. 한국에는 아직 그 개념이 없습니다. 누군가는 만들어야 합니다.<br><br>첫 번째 프로젝트는 사우나 버스입니다. 처음부터 공간으로 시작하면 부동산 하나에 묶입니다. 더 많은 사람들에게 먼저 경험을 드리기엔 제약이 너무 큽니다. 그래서 생각한 아이디어가 버스였습니다. 버스를 구매해서 직접 사우나로 개조했습니다. 어디든 갈 수 있고, 더 많은 곳에서 더 많은 사람들을 만날 수 있습니다. 이 경험을 쌓아가며 이후 공간으로 확장할 계획입니다.<br><br>회수까지 오래 걸릴 겁니다. 알고 들어갔습니다. 더 많은 사람들이 행복해지는 일이고, 한국에 필요한 문화라고 생각했습니다. 좋은 선례를 만들면 따라오는 사람들이 생길 거라 믿습니다. 많은 응원 부탁드립니다.</div>
+    <div class="footer">
+      <span class="owner">@bizucafe</span>
+      <a class="link" href="https://www.instagram.com/p/DX1yyfZCUnh/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#5</div>
+  <div class="media"><div class="carousel"><img src="images/e03f814f883f95f2.jpg" loading="lazy" alt=""><img src="images/7860f0aace268834.jpg" loading="lazy" alt=""><img src="images/42a4d7a54dd20ac1.jpg" loading="lazy" alt=""><img src="images/b4066fbc7b2ef115.jpg" loading="lazy" alt=""><img src="images/e39dd0373e23ce38.jpg" loading="lazy" alt=""><img src="images/6cce2ccad02a54d5.jpg" loading="lazy" alt=""><img src="images/2c73cb0125afd204.jpg" loading="lazy" alt=""><img src="images/30e42795b561aa18.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 8장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 623</span>
+      <span class="metric">💬 7</span>
+      
+      <span class="metric date">2026-04-28</span>
+    </div>
+    <div class="caption">사우나가 스파를 넘어, 하나의 문화가 되는 순간이 있습니다.<br><br>파리 튈르리 인근에 프랑스 최대 규모의 사우나가 등장했습니다.<br>바로 프랑스 역사상 가장 큰 사우나, Sant Roch Sauna.<br>유럽에서 사우나는 이미 하나의 럭셔리 웰니스 언어로 자리 잡고 있다는 것을 대표적으로 보여주는 사례가 됐죠.<br><br>400㎡, 2층 규모로 구성된 이 공간은 기존의 ‘목욕탕’과는 전혀 다른 경험을 보여줍니다.<br>어두운 조명과 사운드, 그리고 절제된 공간 설계까지 도심 속에서 감각적으로 머무를 수 있는 환경으로 만들어졌습니다.<br><br>이곳의 핵심은 ‘리추얼’입니다. 60㎡ 대형 사우나와 3~8°C 냉탕을 오가며 몸의 온도를 조절하고, 호흡과 사운드가 결합된 프로그램을 통해 신체뿐 아니라 감각까지 함께 전환하는 구조입니다.<br><br>항상 말하듯 컨트라스트 테라피는 몸 전체를 다시 깨우는 시간이기에<br>언젠가 닥사도 이 완벽해보이는 공간을 꼭 경험해보고 싶네요…<br><br>출처 @luxuriousbymm<br><span class="tag">#닥터사우나</span> <span class="tag">#사우나트렌드</span> <span class="tag">#웰니스</span> <span class="tag">#SantRoch</span> <span class="tag">#파리</span></div>
+    <div class="footer">
+      <span class="owner">@docsauna</span>
+      <a class="link" href="https://www.instagram.com/p/DXrSY1Sk8Iz/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#6</div>
+  <div class="media"><div class="carousel"><img src="images/8b1220c4f8c03ccd.jpg" loading="lazy" alt=""><img src="images/3da424861d3a41e0.jpg" loading="lazy" alt=""><img src="images/3ced44e94ec6226c.jpg" loading="lazy" alt=""><video src="images/1c9497f962d9d6a1.mp4" controls preload="metadata" playsinline></video><video src="images/4597f02fe92964a4.mp4" controls preload="metadata" playsinline></video><img src="images/fec346c94df0a8cf.jpg" loading="lazy" alt=""><img src="images/efe4ed45830dd407.jpg" loading="lazy" alt=""><video src="images/9d40f5e18cff3e39.mp4" controls preload="metadata" playsinline></video><img src="images/e34ff0adc70c8c5e.jpg" loading="lazy" alt=""><video src="images/c29def32e31ea08a.mp4" controls preload="metadata" playsinline></video><img src="images/15a7abf93ca249bf.jpg" loading="lazy" alt=""><img src="images/76e011e119d6c746.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 12장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 479</span>
+      <span class="metric">💬 15</span>
+      
+      <span class="metric date">2026-05-11</span>
+    </div>
+    <div class="caption">장인이 지은 전통 한증막, ’설악불한증막‘♨️ 닥사가 자신있게 추천하는 역대급 한증막을 만났습니다!<br>닥사가 팀원들과 함께 양양 워크숍 첫번째 일정으로 들른 곳인데요.<br>외관부터 신비로움을 뿜어내는 이곳, 로컬에게 물어보니 이 일대 최고의 한증막이라고 합니다. 한번 경험하신 분들은 멀리서도 찾아온다고 하네요.<br><br>보통 전기 한증막이나 관리가 잘 안된 한증막은 단순히 뜨겁기만 하거나, 너무 건조하거나, 냄새가 좋지 않은데(제가 제일 안 좋아하는 사우나 특징들..)<br>여기는 적절히 뜨거운 온도, 촉촉한 공기, 진짜 소나무 향. 이 3박자가 완벽하게 들어맞아 핀란드식 사우나가 생각나는 곳입니다. 덕분에 땀도 잘나고, 실제 바이오트래킹 결과를 보니 강력한 HRV 상승 결과를 얻을 수 있었습니다. <br><br>냉수욕을 할 수 없는 건 아쉬웠지만, 땀을 한바가지 흘리고 나와 선선한 바닷바람이 부는 대청마루에 누워 외기욕을 하는 기분은 그 어떤 럭셔리 시설이 부럽지 않습니다. 냉수욕 없이 이만큼의 토토노이를 느끼게 해주는 곳은 또 처음이네요.<br><br>사실 이런 전통 한증막은 여러 이유로 더 이상 만들어지지 못하고 있습니다. 한증막이란 이름과 모양만 가져와 저급 사우나가 양산되는 실정에 안타까운 마음인데요. 한국의 사우나 문화를 발전시키는데에 이 전통 한증막이 정말 중요한 컨텐츠라는 평소 생각이 더욱 확고해지는 경험이었습니다.<br><br>이 한증막을 만든 장인 분이 남기신 한증막이 동해안에 3곳 있다는 소문을 들었습니다. 마치 유물을 찾듯 전부 방문해보고 싶어지네요. 한국인이라면 다시 찾을 수 밖에 없는 이곳, 사우나 좋아하시는 분들은 굳이 강원도 여행삼아 방문해서라도 꼭 경험해보셨으면 좋겠습니다. <br><br><span class="tag">#사우나</span> <span class="tag">#한증막</span> <span class="tag">#양양</span> <span class="tag">#국내사우나</span> <span class="tag">#사우나리뷰</span></div>
+    <div class="footer">
+      <span class="owner">@docsauna</span>
+      <a class="link" href="https://www.instagram.com/p/DYMvfqIk51X/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#7</div>
+  <div class="media"><img src="images/0e608a96ee2f3f73.jpg" loading="lazy" alt=""></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 431</span>
+      <span class="metric">💬 17</span>
+      
+      <span class="metric date">2026-04-12</span>
+    </div>
+    <div class="caption">남들 다 좋다는 사우나. 왜 나는 5분도 못 버티고 뛰쳐나오게 될까?<br>사실 그 이유는 환기구 설계에 있습니다. <br><br>❌ 숨 쉬기 힘든 사우나가 ‘독’이 되는 이유<br>한국의 많은 사우나 시설이 공기 순환, 그러니까 환기구를 고려하지 않고 설계되었습니다. 환기구 없는 사우나는 건강한 휴식처가 아니라 숨 막히는 밀실일 뿐이죠. 산소가 부족한 밀폐된 공간에서 땀을 흘리면, 우리 몸은 신진대사가 활발해지는 것이 아니라 오히려 저하됩니다. 정체된 공기 속에서는 노폐물 배출도 원활하지 않고, 갇힌 습기는 곰팡이를 유발하여 시설까지 부식시키죠. <br><br>🔄 핀란드 협회가 강조하는 ’환기의 공식‘ <br>핀란드 사우나 협회는 진짜 사우나를 즐기려면 1시간에 최소 3~6회 공기가 완전히 교체되어야 한다고 주장합니다. 신선한 공기가 끊임없이 들어오고(흡기), 뜨거운 이산화탄소와 습기가 빠져나가는(배기) 정밀한 흐름이 핵심이죠. <br><br>하지만 많은 한국의 사우나들이 온도만 높이는 데 급급해 최소한의 공기 통로조차 갖추지 못한 경우가 많습니다. <br><br>사우나는 치밀하게 설계된 과학적 산물입니다. 건강해지려고 시작한 사우나가 몸을 괴롭히게 두지 마세요. 이제 사우나의 수준을 히터의 온도가 아닌 공기의 흐름으로 판단해야 합니다. <br><br>닥사와 함께 당신에게 꼭 맞는 사우나를 찾아가 봅시다 🌿</div>
+    <div class="footer">
+      <span class="owner">@docsauna</span>
+      <a class="link" href="https://www.instagram.com/p/DXB_RX1E4xY/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#8</div>
+  <div class="media"><div class="carousel"><img src="images/db1890341e5d56c8.jpg" loading="lazy" alt=""><img src="images/c89398cab67665e8.jpg" loading="lazy" alt=""><img src="images/b3eb983133093ffd.jpg" loading="lazy" alt=""><img src="images/778ef4f48d6172b0.jpg" loading="lazy" alt=""><img src="images/a1bfc9699e0a9b58.jpg" loading="lazy" alt=""><img src="images/0541b4062df2fafe.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 6장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 352</span>
+      <span class="metric">💬 3</span>
+      
+      <span class="metric date">2026-04-15</span>
+    </div>
+    <div class="caption">몬트리올의 베인 닌카시(Bains Ninkasi)에서는 사우나에서 맥주를 마신다.<br>아니, 맥주로 사우나를 한다. 🍺🧖‍♂️<br><br>캐나다 몬트리올에 위치한 이 공간은 ‘맥주 스파’라는 새로운 사우나 문화를 선보이고 있습니다. 홉, 맥아, 효모, 허브를 넣은 오크통 욕조에 몸을 담그고, 사우나에서는 홉 향을 느끼며 모공을 열어주는 방식인데요. 약 39°C의 욕조에서 휴식을 취하는 동안, 바로 옆 탭에서 크래프트 맥주를 따라 마실 수 있는 경험까지 더해집니다.<br><br>이 과정은 단순한 체험을 넘어 하나의 ‘루틴’처럼 구성됩니다. 사우나로 몸을 데운 뒤, 맥주 입욕으로 긴장을 풀고, 이후 짚 침대나 라운저에서 휴식을 취하며 회복하는 단계까지 이어지는데요. 짚 침대는 따뜻하고 은은한 향이 더해져 생각보다 편안한 휴식 공간으로 활용됩니다.<br><br>이러한 방식은 중세 중앙유럽의 민간요법에서 비롯된 것으로, 당시에는 맥주의 원료가 피부와 신경계에 긍정적인 영향을 준다고 여겨졌습니다. 현대에는 이를 웰니스 경험으로 재해석하며, 맥주와 휴식을 결합한 새로운 형태의 사우나로 발전하고 있습니다.<br><br>마시면서 뜨겁고, 맥주로 식히는 방식. 사우나의 지평이 조금씩 넓어지고 있습니다.<br>한국에선 음주 후 사우나를 엄격히 금지하고 있는데 이렇게 다양한 사우나 문화가 있는게 신기한데요.<br>항상 자기 몸을 살펴가며 사우나 하는 것은 진정한 사우너의 덕목!<br><br>📷 베인 닌카시 인스타그램 @bainsninkasi<br><span class="tag">#닥터사우나</span> <span class="tag">#사우나뉴스</span> <span class="tag">#사우나트렌드</span> <span class="tag">#웰니스</span> <span class="tag">#맥주사우나</span></div>
+    <div class="footer">
+      <span class="owner">@docsauna</span>
+      <a class="link" href="https://www.instagram.com/p/DXJqBGqE7Mv/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#9</div>
+  <div class="media"><div class="carousel"><img src="images/8ddd3c05390ad6bf.jpg" loading="lazy" alt=""><video src="images/b8ab6c06888f4880.mp4" controls preload="metadata" playsinline></video><img src="images/2ab25d9be593d0bf.jpg" loading="lazy" alt=""><img src="images/5fbd478b0342af84.jpg" loading="lazy" alt=""><img src="images/fbe8c9f34065f80e.jpg" loading="lazy" alt=""><img src="images/cda87fc69a1a7538.jpg" loading="lazy" alt=""><img src="images/05e679d3f4a1911f.jpg" loading="lazy" alt=""><img src="images/9a29c54c2a877163.jpg" loading="lazy" alt=""><img src="images/7298bcde8486623b.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 9장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 286</span>
+      <span class="metric">💬 16</span>
+      
+      <span class="metric date">2026-05-05</span>
+    </div>
+    <div class="caption">압구정 도심 한복판에서 이틀 간 직접 만든 사우나 텐트 치고 왔습니다.⛺♨️<br><br>웰니스 브랜드 에가톳(@egattoc_official)이 준비한 노커피(@nocoffee_sel)팝업의 사우나 세션으로 참여했습니다. 생각해보면 커피와 사우나는 꽤 익숙한 조합인데요. 현대인에게 일상을 살아내게 하는 충전 치트키같은 존재라는 공통점이 있죠. 커피를 좋아하는 사람이라면, 하루 중 맛있는 커피 한 잔을 즐기는 시간이 얼마나 귀한 시간인지 아실겁니다.<br><br>닥사에게는 사우나가 그렇습니다. (어쩌면 이 글을 보는 여러분들도 그렇겠죠?) 사우나를 하고 충전이 되지 않았던 적은 없습니다. 커피, 사우나는 말 그대로 삶의 치트키 같은 거죠! 이 친근한 치트키 조합을 기획해 준 에가톳은 다음과 같은 철학을 이야기합니다. ‘웰니스는 일상에 있어야 한다’<br><br>이 말에 많이 공감했습니다. 닥사가 사우나를 좋아하는 이유도, 거창한 노력이 필요하지 않기 때문입니다. 사우나 가방 하나 들고(때로는 맨 몸으로) 동네에 있는 사우나를 갑니다. 거금을 들이거나 며칠 동안 멀리 떠나지 않아도 됩니다. 물론 사우나 여행으로 외국을 가는 것은 언제나 설레지만요ㅎㅎ 중요한 건 시간과 비용의 큰 투자가 없어도 충만한 회복을 보장해준다는 점에서, 사우나는 더없이 훌륭합니다. <br><br>‘좋은 삶‘의 정의는 저마다 다르겠지만, 닥사가 단호히 이야기할 수 있는 것 한 가지가 있습니다. ‘좋은 사우나 경험‘은 ‘좋은 삶‘과 가까이에 있다는 건데요. 일상 한가운데에서 사우나와 함께 ‘좋은 삶’을 체감할 때면 더 많은 사람들이 이런 경험을 할 수 있었으면 좋겠다는 생각을 하곤 합니다.<br><br>이 생각이 머릿속에서만 머무르지 않도록, 사우나에 진심인 동료들을 모아 만든 그룹이 사사사(@sasasakorea)입니다. 멀리 떠나지 않고도 한국에서, 한국인으로서 즐길 수 있는 좋은 사우나 경험을 많이 만들어가고 싶습니다. 이정도면 좋은 삶이다! 라고 느낄 수 있는 순간들을 일상 가까이에서 자주 느낄 수 있었으면 좋겠습니다. <br><br>사우나에서부터 좋은 삶을 만들어가고 싶은 분들이라면 사사사와 함께, 또 사우나단으로 함께 해주시길 바라면서😎 5월의 연휴도 사우나와 함께 잘 마무리하시길 바라겠습니다. 사-멘🙏</div>
+    <div class="footer">
+      <span class="owner">@docsauna</span>
+      <a class="link" href="https://www.instagram.com/p/DX9QpFdk59e/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#10</div>
+  <div class="media"><div class="carousel"><img src="images/4ceb882131e920f5.jpg" loading="lazy" alt=""><img src="images/cbfd1a063ece079b.jpg" loading="lazy" alt=""><img src="images/f29e3c41f5ae0ce5.jpg" loading="lazy" alt=""><img src="images/a93db7e717d32e7b.jpg" loading="lazy" alt=""><img src="images/a953551cfd6297b3.jpg" loading="lazy" alt=""><img src="images/83f7130203e876dd.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 6장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 278</span>
+      <span class="metric">💬 9</span>
+      
+      <span class="metric date">2026-05-20</span>
+    </div>
+    <div class="caption">우리의 핵심 메시지 ‘회복’을 위한 사우나 프로그램은 페스티벌 속 이완의 여정을 제안합니다. 사우나를 통해 몸과 마음의 균형을 되찾고 회복을 위한 온전한 몰입을 경험해 보세요. 또한, 여름의 시작에 맞는 수영복을 준비하세요! 사우나 빌리지는 금요일 무료, 토요일은 유료로 이용할 수 있습니다.<br><br>RECOVERY RELAX REBALANCE<br>@docsauna @sasasakorea <br>@hahoefestival<br><br>Our core message is recovery. The sauna program offers a journey of relaxation inside the festival. Find balance for your body and mind and experience deep recovery through the sauna. Also please bring your swimwear for the beginning of summer. The Sauna Village is free on Friday and paid on Saturday.</div>
+    <div class="footer">
+      <span class="owner">@hahoefestival</span>
+      <a class="link" href="https://www.instagram.com/p/DYjkT2LD3ST/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+  </div>
+</section>
+
+<section class="account-section" id="mondaysauna">
+  
+<header class="profile">
+  <img class="avatar" src="images/3212294dbcb24951.jpg" alt="" loading="lazy">
+  <div class="profile-meta">
+    <h2>@mondaysauna</h2>
+    <div class="fullname">먼데이사우나  |  사우나 커뮤니티</div>
+    <div class="stats">
+      <span>👥 팔로워 <b>2.8만</b></span>
+      <span>📊 분석 게시물 <b>28건</b></span>
+      <span>❤️ 평균 좋아요 <b>776</b></span>
+    </div>
+    <p class="bio">사우나 ▶ 냉욕 ▶ 내·외기욕 루틴 🌀🔥<br>목욕, 온천, 리커버리, 콜드플런지까지 ✨<br>—<br>사우나햇(사우나 모자) 구매 링크👇🏻</p>
+  </div>
+</header>
+
+  <div class="grid">
+    
+<article class="card">
+  <div class="rank">#1</div>
+  <div class="media"><div class="carousel"><img src="images/58f31d67792dc664.jpg" loading="lazy" alt=""><img src="images/a5ac1da65f8be035.jpg" loading="lazy" alt=""><img src="images/269b0aa7e03fb543.jpg" loading="lazy" alt=""><img src="images/99ddbc1e3771a9d8.jpg" loading="lazy" alt=""><img src="images/0ed1fedacc8e6701.jpg" loading="lazy" alt=""><img src="images/43757ea703dfae27.jpg" loading="lazy" alt=""><img src="images/379e4206e6c2900e.jpg" loading="lazy" alt=""><img src="images/ea679f25a34a1442.jpg" loading="lazy" alt=""><img src="images/223fb95bfb36a424.jpg" loading="lazy" alt=""><img src="images/0f86a8fae92116f7.jpg" loading="lazy" alt=""><img src="images/a8f3cfded1f7db3d.jpg" loading="lazy" alt=""><img src="images/e450d4c91d311d79.jpg" loading="lazy" alt=""><img src="images/6877afa103ebc49f.jpg" loading="lazy" alt=""><img src="images/b055c06e0b5ac47a.jpg" loading="lazy" alt=""><img src="images/7a43f79da597bfcd.jpg" loading="lazy" alt=""><img src="images/79461a28fa6cbe28.jpg" loading="lazy" alt=""><img src="images/892e32f04970a6e9.jpg" loading="lazy" alt=""><video src="images/a02a2d6f9409003e.mp4" controls preload="metadata" playsinline></video><video src="images/27dd2a6417ccb42f.mp4" controls preload="metadata" playsinline></video><img src="images/877266a8d217dbdf.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 20장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 5.7k</span>
+      <span class="metric">💬 74</span>
+      
+      <span class="metric date">2026-02-10</span>
+    </div>
+    <div class="caption">왜 일잘러들은 사우나를 갈까?♨️<br>요새 일 깨나 한다는 사람들 사이에선 ‘사우나’가 뜨거운 감자, 아니 뜨거운 한증막이다.<br>중년의 향유물이었던 사우나가 러닝, 헬스 후에 몸은 물론 정신까지 회복하기 위한 성스러운 공간으로 MZ세대 사이에서도 조명받기 시작했다.<br><br>‘뭐가 그리 좋길래?’<br><br>궁금증을 갖고 기웃거리던 중,<br>여기, 한겨울에도 15℃의 냉탕에 과감히 뛰어드는 사람들을 만났다.<br>스스로를 수비드해버리는 용감한 사우너들(@mondaysauna)이다.<br><br>그들에게 물었다.<br><br>뭐가 그리 좋길래 사우나에 미친 건지,<br>도쿄 사우나는 무엇이 다른지.<br><br>한국 최초 사우나 커뮤니티 먼데이사우나 운영자이자<br>프라이빗 멤버십 클럽 플라야 대표 김영권(@youngkwon.kr)이<br>직접 몸을 담근 도쿄의 7개 사우나를 엄선해 소개한다.<br><br>➊ 시부야 사우나스(渋谷SAUNAS)<br>📍18-9 Sakuragaokacho, Shibuya, Tokyo 150-0031 Japan<br>💵 평일 ¥3,200 주말 ¥3,900 (VAT 포함/2.5시간 기준)<br>⏰ 8:00 - 24:00 (비정기 휴무)<br><br>➋ 토토파(TOTOPA)<br>📍5-7 Kasumigaokamachi, Shinjuku City, Tokyo 160-0013 Japan<br>💵 평일 1시간 ¥1,980~, 주말 1시간 ¥2,480~ (VAT 미포함)<br>⏰ 11:00 - 23:00<br><br>➌ 사우나 도쿄(Sauna Tokyo)<br>📍3 Chome-13-4 Akasaka, Minato City, Tokyo 107-0052 Japan<br>💵 평일 1시간 ¥1,900~, 주말 1시간 ¥2,400~<br>⏰ 24시간 영업<br><br>➍ 코가네유(Koganeyu, 黄金湯)<br>📍4 Chome-14-6 Taihei, Sumida City, Tokyo 130-0012 Japan<br>💵 성인 ¥1,270~<br>⏰ 06:00 - 09:00(입장 마감 08:30), 10:00 - 23:00(입장 마감 22:00)<br><br>➎ 토토켄 니혼바시 하마초(Totoken Nihonbashi Hamacho, ととけん日本橋浜町)<br>📍3 Chome-9-7 Nihonbashihamacho, Chuo City, Tokyo 103-0007 Japan<br>💵 평일 1시간 ¥1,320~, 주말 1시간 ¥2,540~<br>⏰ 평일 12:00 - 23:00, 주말 10:00 - 23:00 (입장마감 22:00)<br><br>➏ 쿠도치 온센 롯폰기<br>📍Japan 〒106-0032 Tokyo, Minato City, Roppongi, 7 Chome−10−3 小林ビル B1階<br>💵 1회 2시간 ¥18,000~<br>⏰ 24시간<br><br>➐ 타카나와 사우나스(高輪SAUNAS)<br>📍Japan 〒108-0074 Tokyo, Minato City, Takanawa, 2 Chome−21−1 ニュウマン高輪 North 5F<br>💵 평일 4시간 남성 ¥3,700 / 여성 ¥3,200 ~, 주말 4시간 남성 ¥4,400 / 여성 ¥3,900 ~<br>⏰ 11:00 - 26:00<br><br>📸 @youngkwon.kr, 각 사우나 홈페이지 및 공식 SNS<br><br><span class="tag">#여행에미치다</span> <span class="tag">#먼데이사우나</span> <span class="tag">#사우나</span> <span class="tag">#여미_도쿄</span> <span class="tag">#도쿄여행</span></div>
+    <div class="footer">
+      <span class="owner">@yeomi.travel</span>
+      <a class="link" href="https://www.instagram.com/p/DUkg2OcgUb0/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#2</div>
+  <div class="media"><div class="carousel"><video src="images/3689baa28af1ff34.mp4" controls preload="metadata" playsinline></video><img src="images/d8d33f75527858cd.jpg" loading="lazy" alt=""><img src="images/df710c47b17ad6a7.jpg" loading="lazy" alt=""><img src="images/9e6b25d8806f13a0.jpg" loading="lazy" alt=""><img src="images/19125203c54975e3.jpg" loading="lazy" alt=""><img src="images/c63789b503c27996.jpg" loading="lazy" alt=""><img src="images/6b20f4c6cf39e8e5.jpg" loading="lazy" alt=""><img src="images/9c7b95d9e7004f95.jpg" loading="lazy" alt=""><img src="images/8435044de5ce8237.jpg" loading="lazy" alt=""><img src="images/71954f223b2c1748.jpg" loading="lazy" alt=""><img src="images/f0884fa28e6ecd36.jpg" loading="lazy" alt=""><img src="images/2f40c935d748eb5c.jpg" loading="lazy" alt=""><video src="images/d440e44ff2d90f91.mp4" controls preload="metadata" playsinline></video><img src="images/f70616c4a05dec4a.jpg" loading="lazy" alt=""><img src="images/77efe021a3a4ba9a.jpg" loading="lazy" alt=""><img src="images/ff452cf9358a2515.jpg" loading="lazy" alt=""><img src="images/a81a1d2486bda51d.jpg" loading="lazy" alt=""><img src="images/4ea28976cd370bb5.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 18장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 2.6k</span>
+      <span class="metric">💬 21</span>
+      
+      <span class="metric date">2026-05-03</span>
+    </div>
+    <div class="caption">crew @editor_gieun의 기록<br><br>📍 포레스트 리솜 해브나인 내 ’해브나인(HAVE9) 사상체질 스파‘, 충북 제천<br>지문으로 분석하는 소음인, 태음인, 소양인 맞춤 약재 케어<br><br>💡<br>-사우나 팩 권장: 원래 공용 시설에선 금기시되는 ‘팩’, 이곳은 프라이빗 존이라 제공되는 팩을 붙이고 수다 떨며 입욕 가능해요.<br>-명상의 마무리: 스파 후 체질에 맞는 차와 다과가 나오는 명상룸은 필수 코스. 태음인이라면 시원한 오미자차 한 잔으로 열을 내려보세요.<br>-밥집 : 스파 후 허기진 배는 근처 ‘감자의 진심’에서 채우세요. 이름값 하는 진심 어린 맛을 경험하게 될 거예요.</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DX3ZQKNFM4O/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#3</div>
+  <div class="media"><div class="carousel"><img src="images/4eec323192e4f932.jpg" loading="lazy" alt=""><img src="images/e4bf605cbe7b0c34.jpg" loading="lazy" alt=""><img src="images/15ac004f11c0ad35.jpg" loading="lazy" alt=""><img src="images/f8edf0096841dc25.jpg" loading="lazy" alt=""><img src="images/67feaafcd0079f8f.jpg" loading="lazy" alt=""><img src="images/6f8e6ed6783f7b45.jpg" loading="lazy" alt=""><img src="images/af250a45f5644b69.jpg" loading="lazy" alt=""><img src="images/46d467a2ab23dc6f.jpg" loading="lazy" alt=""><img src="images/908a161cfda7a778.jpg" loading="lazy" alt=""><img src="images/1faf66e42b82025f.jpg" loading="lazy" alt=""><img src="images/16094e0083ff9f68.jpg" loading="lazy" alt=""><img src="images/d7e6899ebcc3c422.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 12장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 1.6k</span>
+      <span class="metric">💬 28</span>
+      
+      <span class="metric date">2026-04-21</span>
+    </div>
+    <div class="caption">crew @wellness_teel 의 기록<br>📍 스파 해수랑, 부산 송도<br>-호텔급 로비와 오션뷰: 문을 열자마자 펼쳐지는 송도 앞바다 뷰. 5성급 호텔에 온 듯한 개방감이 압권.<br>-올 리모델링의 쾌적함: 넓은 주차공간부터 탈의실, 탕 내부까지 모든 것이 ’따끈따끈‘한 신상.<br>-온탕 3, 해수 냉탕1, 안마탕, 건/습식 사우나, 핀란드식 사우나.<br><br>💡<br>-평일 방문 권장: 주말엔 가족 단위 이용객이 많아요. 온전한 쉼을 원한다면 평일 낮 시간을 노리세요.<br>-루프탑 노천탕 활용: 사우나만으로는 아쉽다면 수영복을 챙기세요. 추가 비용이 아깝지 않은 인스타 인생샷 스팟이 기다립니다.</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DXYIO4hD6yd/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#4</div>
+  <div class="media"><div class="carousel"><img src="images/5aa66644612ebc22.jpg" loading="lazy" alt=""><img src="images/02ac228d38a735ec.jpg" loading="lazy" alt=""><img src="images/b9560fb19951c830.jpg" loading="lazy" alt=""><img src="images/4d6c7fb5bce94895.jpg" loading="lazy" alt=""><img src="images/d5b8674f1a16893a.jpg" loading="lazy" alt=""><img src="images/633d14af9be7f4e0.jpg" loading="lazy" alt=""><img src="images/aab6a6e76545b9fe.jpg" loading="lazy" alt=""><img src="images/7c0bce89ad7477dd.jpg" loading="lazy" alt=""><img src="images/1042257ed7fa9c6b.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 9장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 1.3k</span>
+      <span class="metric">💬 15</span>
+      
+      <span class="metric date">2026-05-10</span>
+    </div>
+    <div class="caption"><span class="tag">#데뷰웰유행중</span> <span class="tag">#trendingnowbyDFN</span> 먼데이사우나가 알려주는 프리미엄 호텔 사우나로 호캉스 ㄱㄱ? 🧖🏻‍♀️<br><br>‘한국 최초 사우나 커뮤니티&<span class="tag">#x27;</span>  먼데이사우나(@mondaysauna)가<br>알려주는 프리미엄 호텔 사우나!<br><br>멤버십, 숙박객, 스파 외에도<br>일반객도 이용할 수 있는 호텔 사우나<br>웰니스 스팟 다 알려드립니다 🤓<br><br>1️⃣포시즌스서울 호텔<br><br>📍서울 종로구 새문안로 97<br><br>▪️건식 사우나는 87도, 냉탕은 20도<br>▪️사우나 2개(건식/습식), 온탕 2개, 냉탕 1개, 세신, 스프레이 샤워 룸이 있는 곳<br>▪️멤버십 회원, 숙박객, 스파 고객만 이용 가능<br>▪️만든지 10년이 넘었지만 마감재 컨디션이 좋고 관리가 잘 되어 있음<br><br>2️⃣조선팰리스<br><br>📍서울 강남구 테헤란로 231<br><br>▪️건식 사우나 85-87도, 냉탕 18-20도<br>▪️서울의 세신사라는 이름으로 활동하시는 세신사님께서 남탕 근무중으로 세신사 분들이 실력이 좋은 것으로 유명함<br>▪️호텔 사우나 중에선 작은 편이지만, 불편함 없이 깔끔하고 고요함<br><br>3️⃣비스타 워커힐<br><br>📍서울 광진구 워커힐로 177<br><br>▪️건식 사우나 85-87도, 냉탕 21도<br>▪️가장 큰 장점으로 한강과 천호대교를 바라보는 뻥 뚫린 노천탕이 있는 유일한 호텔 사우나 비스타 워커힐<br>▪️멤버십 회원, 숙박객만 이용할 수 있음<br><br>4️⃣안토(구 파라스파라)<br><br>📍서울 강북구 삼양로 689<br><br>▪️건식 사우나 74도, 냉탕 19도.<br>▪️비교적 최근에 생긴 북한산 바로 앞에 자리 잡고 있는 호텔 사우나.<br>▪️멤버십, 투숙객 뿐만 아니라 일반인 입장도 가능하나 입장료 가격이 상당히 높음.<br>▪️북한산 바로 옆에 위치해 서울 밖으로 여행간 것 같은 기분이 드는 곳<br><br><span class="tag">#호텔사우나</span> <span class="tag">#HotelSauna</span><br><br>📷각 태그된 호텔 공식 홈페이지</div>
+    <div class="footer">
+      <span class="owner">@dailybeauty_wellness</span>
+      <a class="link" href="https://www.instagram.com/p/DYJbUd0E9P3/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#5</div>
+  <div class="media"><div class="carousel"><video src="images/60c8318ad6508f61.mp4" controls preload="metadata" playsinline></video><img src="images/14e8de72c3710555.jpg" loading="lazy" alt=""><img src="images/59541903311706a0.jpg" loading="lazy" alt=""><img src="images/5a1c8f93aca9445c.jpg" loading="lazy" alt=""><img src="images/180474ad042b6620.jpg" loading="lazy" alt=""><img src="images/a30c142abe699f7a.jpg" loading="lazy" alt=""><img src="images/9a6504bf56682c86.jpg" loading="lazy" alt=""><img src="images/97afa860017452af.jpg" loading="lazy" alt=""><img src="images/362c17a91cacba86.jpg" loading="lazy" alt=""><img src="images/7ef29781e1fdd50f.jpg" loading="lazy" alt=""><img src="images/3bd36ec5f6890b56.jpg" loading="lazy" alt=""><img src="images/e291f26edfb5555d.jpg" loading="lazy" alt=""><img src="images/b98e5e4bf55d90e4.jpg" loading="lazy" alt=""><video src="images/7e5a40c9b422557c.mp4" controls preload="metadata" playsinline></video><img src="images/4b3b023b7fc321da.jpg" loading="lazy" alt=""><img src="images/290ac1d17fa3d232.jpg" loading="lazy" alt=""><img src="images/ae983b3010a927b6.jpg" loading="lazy" alt=""><img src="images/731e3270c4931bb1.jpg" loading="lazy" alt=""><img src="images/8b438c2033278fe3.jpg" loading="lazy" alt=""><img src="images/a186df7f0f96d977.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 20장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 1.3k</span>
+      <span class="metric">💬 12</span>
+      
+      <span class="metric date">2026-05-09</span>
+    </div>
+    <div class="caption">crew @the_nusner 의 기록<br><br>📍 분카요쿠센 (文化浴泉), 도쿄<br>@bunkayokusen <br><br>-도쿄 현지인들의 성지: 시부야 인근, 나카메구로 옆 동네 주민들이 퇴근길에 들러 정을 나누는 힙한 동네 목욕탕.<br><br>💡<br>-준비물 체크: 입욕료와 사우나 요금은 별도이며, 반드시 현금을 준비하세요! (현금 결제만 가능)<br>-추천 루틴: 90도 사우나 후 바로 옆 냉탕으로 직진하세요. 동선이 아주 효율적이라 ‘어질’할 때쯤 바로 찬물이 반겨줍니다.</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DYGe-Oaj9VY/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#6</div>
+  <div class="media"><div class="carousel"><img src="images/fe4a0c6fe79c8768.jpg" loading="lazy" alt=""><img src="images/d0b7c9df38b113c5.jpg" loading="lazy" alt=""><img src="images/eb02b830d0dd21cb.jpg" loading="lazy" alt=""><img src="images/6923a1c660a55347.jpg" loading="lazy" alt=""><img src="images/cae7a87d1da624c6.jpg" loading="lazy" alt=""><img src="images/38bb836493eb8e77.jpg" loading="lazy" alt=""><img src="images/4fcbaee258cd4dc0.jpg" loading="lazy" alt=""><img src="images/c6cf2a3f3eb37d39.jpg" loading="lazy" alt=""><img src="images/d3e1091f37e0ab49.jpg" loading="lazy" alt=""><img src="images/8d3d41cd98b4c946.jpg" loading="lazy" alt=""><img src="images/3366a85405c73091.jpg" loading="lazy" alt=""><img src="images/892b46aa2cead199.jpg" loading="lazy" alt=""><img src="images/dc86b1ff44ee9bb9.jpg" loading="lazy" alt=""><img src="images/f17e565bcdb2e389.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 14장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 969</span>
+      <span class="metric">💬 20</span>
+      
+      <span class="metric date">2026-05-12</span>
+    </div>
+    <div class="caption">crew @yoooooooonsang_d 의 기록<br><br>📍 더 메디 스파, 신사역<br>-호텔급 서비스: 입구부터 신발 보관까지 이어지는 친절한 응대, 샴푸·바디워시·도톰한 수건까지 완비되어 빈손으로 가도 충분해요.<br>-압도적 휴식 공간: 개인용 전동 베드 80개가 놓인 릴렉스 룸. 사우나 후 여기서 자는 1~2시간의 낮잠은 보약보다 달콤합니다.<br><br>💡<br>-가격 꿀팁: 정가는 28,000원이지만, 당근마켓에서 매달 나오는 반값 쿠폰을 활용하면 14,000원에 호텔 스파를 누릴 수 있어요.<br>-맛집 코스: 지도에도 안 나오는 ’압구정역 근처 포차(논현로 167길 4)‘나 ’개나리 위스키‘에서 양꼬치에 맥주 한 잔으로 마무리하는 코스를 강력 추천합니다.<br>-체크포인트: 2027년 호텔 재개발 공사가 시작되면 당분간 안녕이에요. 사라지기 전에 올해 부지런히 방문해 보세요!</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DYORLACj-Ym/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#7</div>
+  <div class="media"><div class="carousel"><img src="images/c97dcd61e757f355.jpg" loading="lazy" alt=""><img src="images/17951013db77af12.jpg" loading="lazy" alt=""><img src="images/0fb610f24da66042.jpg" loading="lazy" alt=""><img src="images/92a6a8bb4653d91d.jpg" loading="lazy" alt=""><img src="images/e967790b586e8a9d.jpg" loading="lazy" alt=""><img src="images/ec1f78bd1819ebc3.jpg" loading="lazy" alt=""><video src="images/cc78d107225c8850.mp4" controls preload="metadata" playsinline></video><img src="images/8b2a0d08b297d2f6.jpg" loading="lazy" alt=""><img src="images/ad447c4137196a8e.jpg" loading="lazy" alt=""><img src="images/98847c092477bf32.jpg" loading="lazy" alt=""><img src="images/9ccadca40ffc5694.jpg" loading="lazy" alt=""><img src="images/ae54dcdedf5300c6.jpg" loading="lazy" alt=""><img src="images/2ba1459aa5e59dc5.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 13장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 858</span>
+      <span class="metric">💬 20</span>
+      
+      <span class="metric date">2026-04-19</span>
+    </div>
+    <div class="caption">crew @pajubuzz의 기록<br><br>📍 골드스파, 경기 파주<br>-반전의 히노끼: 세월이 느껴지는 입구와 달리, 내부는 일본 수입산 히노끼 나무로 전체 리모델링되어 은은한 향이 압권.<br>-온도 최적화: 61도 저온부터 99도 고온까지, 취향에 맞게 선택 가능한 건식 사우나 시스템.<br>-착한 가격 업소: 파주시에서 인증한 착한 가격 업소로, 고물가 시대에 부담 없이 매일 들를 수 있는 웰니스 스팟.</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DXS7PLyj5d7/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#8</div>
+  <div class="media"><div class="carousel"><img src="images/cd75209b1aa21a52.jpg" loading="lazy" alt=""><img src="images/aa34202ccc312a3a.jpg" loading="lazy" alt=""><img src="images/b215a94b466cc91f.jpg" loading="lazy" alt=""><img src="images/7c6e2d4d548802d4.jpg" loading="lazy" alt=""><img src="images/f2628a1e7541d8d5.jpg" loading="lazy" alt=""><img src="images/005326e9ef155d22.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 6장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 761</span>
+      <span class="metric">💬 111</span>
+      
+      <span class="metric date">2026-04-03</span>
+    </div>
+    <div class="caption">사우나 모자 출시 🔥<br><br>커뮤니티를 운영하면서 가장 많이 받은 요청이 있어요.<br><br>“사우나 모자 만들어주세요”<br>“국내산 사우나 모자 사고 싶어요”<br><br>다양한 재질의 사우나 모자를 20개 넘게 사서 직접 써보니 타월 소재가 가장 좋더라구요🤔<br><br>국내 최고의 타월 브랜드 TWB @twb.official 를 찾아갔습니다. TWB에서는 이미 흔한 형태의 모자가 아닌 마치 수건을 두른 것처럼 땀도 닦고 시선도 가릴 수 있는 큰 사이즈의 디자인을 제안해주셨죠. <br><br>여러번의 테스트 끝에 촉감, 흡수성, 세탁후 관리 등 모든 점에서 퀄리티 높은 제품이 탄생했습니다. 유해물질 테스트를 통과한 오코텍스 인증을 받은, 안전한 원사를 사용하기도 했습니다.<br><br>같은 모자를 쓰고 사우나에서 우연히 만나 서로 반가워할 크루들을 떠올리며 진심을 다해서 만들었습니다🥹<br><br>처음이라 230개만 만들었습니다. 이 모자가 여러분의 사우나 라이프를 풍요롭게 만들어 드리길 소망합니다 🙏🏻<br><br>지금 바로 프로필 링크에서 구매하실 수 있습니다 👀<br><br>@twb.official @twbom</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DWq0TP3lE_O/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#9</div>
+  <div class="media"><div class="carousel"><img src="images/69ec952424122035.jpg" loading="lazy" alt=""><video src="images/6288fac7be2c9a90.mp4" controls preload="metadata" playsinline></video><video src="images/8c1198b651688a43.mp4" controls preload="metadata" playsinline></video><img src="images/1f32bdc5788457ac.jpg" loading="lazy" alt=""><video src="images/d6d5c826031a3137.mp4" controls preload="metadata" playsinline></video><img src="images/a44d38455545b95a.jpg" loading="lazy" alt=""><img src="images/7b300f91476299ca.jpg" loading="lazy" alt=""><img src="images/27f2e156a294cfd3.jpg" loading="lazy" alt=""><img src="images/663aa10267d875d1.jpg" loading="lazy" alt=""><img src="images/653ad7223c984f75.jpg" loading="lazy" alt=""><img src="images/757b187c8621eb03.jpg" loading="lazy" alt=""><img src="images/534826514283a92c.jpg" loading="lazy" alt=""><video src="images/bf0cc76503885b56.mp4" controls preload="metadata" playsinline></video><img src="images/5ecf583aea4185eb.jpg" loading="lazy" alt=""><video src="images/43ecf648cb6ad3b4.mp4" controls preload="metadata" playsinline></video><video src="images/a5c45f99b3302506.mp4" controls preload="metadata" playsinline></video><img src="images/c0a72d234b5b3852.jpg" loading="lazy" alt=""><img src="images/9a9e1b13e0fd746d.jpg" loading="lazy" alt=""><img src="images/f44922022146fa3d.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 19장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 828</span>
+      <span class="metric">💬 33</span>
+      
+      <span class="metric date">2026-05-22</span>
+    </div>
+    <div class="caption">crew @oiminsoo의 기록<br>📍 Bambu Fitness, 발리 울루와투<br>-웅장한 친환경 대나무 건축과 사방이 뚫린 오픈형 구조가 주는 압도적 무드<br>-로그(Rogue), 에레이코(Eleiko) 등 최고급 장비로 꽉 채워진 프리미엄 플레이그라운드<br>-사우나, Cold Plunge, 자쿠지, 풀장, 선베드를 모두 갖춰 하드코어 트레이닝 직후 완벽한 세포 재생을 선사하는 Oasis Recovery 존<br><br>💡<br>-클래스 사전 예약 필수: HYROX, 리포머 필라테스 등 인기 세션은 글로벌 익스팻들과 여행자들이 몰려 금방 마감되니, 방문 최소 1~2일 전 온라인 사전 예약을 강력 추천해요.<br>-토요일 아침의 힙한 커뮤니티: 주말 일정이 겹친다면 토요일 아침 ‘Swolemate’ 클래스에 참여해보세요.</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DYn5sDRD3sC/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#10</div>
+  <div class="media"><div class="carousel"><img src="images/8525bf9920334517.jpg" loading="lazy" alt=""><img src="images/41607192d924060e.jpg" loading="lazy" alt=""><img src="images/d785f1aff6fa4ba7.jpg" loading="lazy" alt=""><img src="images/4d8140604ecf3913.jpg" loading="lazy" alt=""><img src="images/40190081e3fad61f.jpg" loading="lazy" alt=""><img src="images/ee7da3cf5905670d.jpg" loading="lazy" alt=""><img src="images/2dceac19867ea787.jpg" loading="lazy" alt=""><img src="images/14f77bfa75058799.jpg" loading="lazy" alt=""><img src="images/ba1953500aa1471f.jpg" loading="lazy" alt=""><img src="images/bf5a914e9d48f25b.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 10장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 800</span>
+      <span class="metric">💬 23</span>
+      
+      <span class="metric date">2026-04-11</span>
+    </div>
+    <div class="caption">⠀<br>목욕탕을 전시합니다.<br><br>목욕에 진심인 로얄앤코 @royalandco.official 와 국내에서 가장 많은 동내 목욕탕 아카이브를 보유한 목욕탕·사우나 콘텐츠 컴퍼니 매끈연구소 @smoothlab_daily 가 함께 준비한 전시를 소개합니다.<br><br>부산은 목욕 강도시입니다. 온천 물도 나오고, 매일 갈 수 있는 크고 작은 규모의 목욕탕이 많죠.<br><br>로얄앤코에서 취재를 진행하시며 느낀 것은 최고의 목욕 경험은 화려한 시설이 아닌 일상적인 디테일에 있다는 사실이었습니다.<br><br>이번 전시는 목욕탕 의자에 앉아서 관람을 하도록 기획해 더욱 특별합니다 🪑<br><br>좋은 목욕탕이란 무엇일까요?<br>이번 전시에서 확인해보세요 👀<br><br>📍 로얄앤코하우스 | 갤러리로얄<br>서울 강남구 논현로 709<br><br>전시 《목욕탕 해부학: BUSAN》<br>2026. 4. 10. – 6. 13.<br>월–토 10:00–19:00<br>* 일요일 및 공휴일 휴무<br><br>@galleryroyal_ @smoothlab_daily @bathhouse.mag <br>@soyoxg @double_kq @starryorion</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DW-L-J8D7SH/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+  </div>
+</section>
+
+<section class="account-section" id="saunasim">
+  
+<header class="profile">
+  <img class="avatar" src="images/2053b66d19231b53.jpg" alt="" loading="lazy">
+  <div class="profile-meta">
+    <h2>@saunasim</h2>
+    <div class="fullname">사우나심 | 핀란드 사우너</div>
+    <div class="stats">
+      <span>👥 팔로워 <b>2.8k</b></span>
+      <span>📊 분석 게시물 <b>30건</b></span>
+      <span>❤️ 평균 좋아요 <b>309</b></span>
+    </div>
+    <p class="bio">사우나 페스티벌🇫🇮 @saunaship<br>SAUNA is not English but Finnish.</p>
+  </div>
+</header>
+
+  <div class="grid">
+    
+<article class="card">
+  <div class="rank">#1</div>
+  <div class="media"><div class="carousel"><img src="images/b2f51b086f94f2a4.jpg" loading="lazy" alt=""><img src="images/657f6b9a34b3ff17.jpg" loading="lazy" alt=""><img src="images/5f8d2eb62e9b87d0.jpg" loading="lazy" alt=""><img src="images/c78a5845f5cd471d.jpg" loading="lazy" alt=""><img src="images/7612f47bf47a5689.jpg" loading="lazy" alt=""><img src="images/58822e40cccfa723.jpg" loading="lazy" alt=""><img src="images/40c0048bafbd9fe0.jpg" loading="lazy" alt=""><img src="images/e1b3e187b789cff6.jpg" loading="lazy" alt=""><img src="images/4e5c088c1dd7c909.jpg" loading="lazy" alt=""><img src="images/a98b0898f1c67b0e.jpg" loading="lazy" alt=""><img src="images/c7730a9dfb9daa79.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 11장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 3.4k</span>
+      <span class="metric">💬 62</span>
+      
+      <span class="metric date">2026-02-01</span>
+    </div>
+    <div class="caption">crew @saunasim의 기록<br>📍 오라카이 청계산 호텔 사우나, 서울 서초<br>-호텔 직영으로 운영되어 철저하게 관리되는 압도적인 수질<br>-젊은 층부터 시니어까지, 이용객들의 수준 높은 사우나 매너<br><br>💡<br>-등산객을 위한 최적의 동선, 하산 직후 방문 추천<br>-건식 사우나는 은은한 온도, 뜨거운 열기를 원한다면 참고<br>-이용료 24,000원(성인 기준), 투숙객은 18,000원<br>-사우나 후 호텔 주변 맛집 코스 마지막장 필수 참고!</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DUMqdiCj_O7/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#2</div>
+  <div class="media"><div class="carousel"><img src="images/ed2cb170bbf9e3a7.jpg" loading="lazy" alt=""><img src="images/a241a3be47372280.jpg" loading="lazy" alt=""><video src="images/64f2c5895481d202.mp4" controls preload="metadata" playsinline></video><img src="images/19bd79356e71bbc2.jpg" loading="lazy" alt=""><img src="images/bfa0f0b8a81b609d.jpg" loading="lazy" alt=""><video src="images/4caa240939432ef8.mp4" controls preload="metadata" playsinline></video><img src="images/0ab8351efe6cd681.jpg" loading="lazy" alt=""><img src="images/46af9dd816fc645c.jpg" loading="lazy" alt=""><img src="images/d8bba176cab439ac.jpg" loading="lazy" alt=""><img src="images/d3665ee29c06b125.jpg" loading="lazy" alt=""><img src="images/fd01a7946c1c6212.jpg" loading="lazy" alt=""><video src="images/8bc68b38ec60920c.mp4" controls preload="metadata" playsinline></video><img src="images/297414a98c1af76e.jpg" loading="lazy" alt=""><img src="images/413e76975b5fcb44.jpg" loading="lazy" alt=""><video src="images/3aa9231200ac0069.mp4" controls preload="metadata" playsinline></video><img src="images/d50561165edbe804.jpg" loading="lazy" alt=""><img src="images/2102c03ac8e1bf7b.jpg" loading="lazy" alt=""><img src="images/daed2dc85037afee.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 18장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 1.1k</span>
+      <span class="metric">💬 77</span>
+      
+      <span class="metric date">2026-04-01</span>
+    </div>
+    <div class="caption">행복지수 1위 국가, 핀란드 사람들은 왜 매일 뜨거운 증기 속에 몸을 던질까?♨️<br>단순히 몸을 씻는 단계를 넘어, 대자연과 호흡하며 영혼까지 정돈하는 ’진짜 휴식‘이 그곳에 있다.<br><br>번아웃이 왔다면, 이제 사우나의 원조를 찾아가야 할 때🌲<br>요새 리커버리(recovery) 열풍의 중심에 ’사우나‘가 있다.<br>몸은 물론 정신까지 리셋하기 위한 성스러운 루틴으로 자리 잡고 있지만,<br>사실 사우나의 ’진짜 맛‘은 핀란드에 있다.<br><br>영하의 날씨에도 꽁꽁 얼어붙은 호수에 서슴없이 뛰어드는 이들,<br>핀란드 현지인들에게 사우나는 삶 그 자체이자 가장 순수한 회복의 의식이다.<br><br>사우나의 본고장에서 날아온 생생한 기록!<br> 매달 핀란드를 3번 이상 방문하는 항공사 승무원이자, 대한사우나협회를 설립한 먼데이사우나(@mondaysauna)의 사우나 마스터, ‘사우나 심(@saunasim)’이 직접 몸을 담그며 엄선한 ‘핀란드 사우나 성지’ 5곳을 소개한다. 🇫🇮<br><br>🎁 [EVENT] 먼데이사우나 사우나 모자 증정<br><br>핀란드 사우나의 로윌리를 제대로 즐기려면 장비도 중요하다.<br>고온의 환경에서 소중한 두피와 모발을 보호해주는 먼데이사우나의 사우나 모자를 선물로 증-정!<br>(귀여워 .. 귀엽다 .. 너무 귀여운데? 🐑)<br><br>- 이벤트 기간: 26/4/1(수) - 4/15(수)<br>- 당첨자 발표: 26/4/17(금) 개별 DM 발송<br>- 이벤트 경품: 먼데이 사우나 모자 (4명 추첨)<br><br>▪️ 참여 방법<br>1️⃣ 해당 게시물 댓글에 함께 사우나 가고 싶은 친구 태그하기<br>2️⃣ 해당 게시물 스토리 공유(리그램) 하면 당첨 확률 UP!<br><br>➊ 꾸우씨야르비(Kuusijärvi) @vantaankaupunki<br>📍Kuusijärventie 3, 01260 Vantaa, Finland<br>💶 16유로<br>⏰ 14:00 - 20:30<br><br>➋ 로윌리(Löyly) @loylyhelsinki<br>📍Hernesaarenranta 4, 00150 Helsinki, Finland<br>💶 27유로<br>⏰ 홈페이지에서 날짜별 확인<br><br>➌ 알라스 씨풀(Allas Sea Pool) @allaspool<br>📍Katajanokanlaituri 2a, 00160 Helsinki, Finland <br>💶 평일 19유로 / 주말 24유로<br>⏰ 08:00 - 21:00<br><br>➍ 로이스께 아틱 사우나(Roiske Arctic Sauna) @roiskeelle<br>📍Norvajärventie 5, 96400 Rovaniemi, Finland<br>💶 25유로<br>⏰ 15:00 - 20:00<br><br>➎ 라우하니에미(Rauhaniemi) @rauhaniemi<br>📍Rauhaniemenranta 22, 33230 Tampere, Finland<br>💶 11유로<br>⏰ 평일 14:00 - 22:30 / 주말 11:00 - 22:30<br><br>📸 @mondaysauna, @saunasim, @vantaankaupunki, @loylyhelsinki, @allaspool, @cafeengelhelsinki, @roiskeelle, @rauhaniemi, Unsplash<br><br><span class="tag">#여행에미치다</span> <span class="tag">#먼데이사우나</span> <span class="tag">#사우나</span> <span class="tag">#여미_핀란드</span> <span class="tag">#핀란드여행</span></div>
+    <div class="footer">
+      <span class="owner">@yeomi.travel</span>
+      <a class="link" href="https://www.instagram.com/p/DWlCEqeASQv/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#3</div>
+  <div class="media"><div class="carousel"><img src="images/0edb5ea8acaa8fc7.jpg" loading="lazy" alt=""><img src="images/f3939946f6c19083.jpg" loading="lazy" alt=""><img src="images/aac805ebf8a2cbb5.jpg" loading="lazy" alt=""><img src="images/95986e28b670c084.jpg" loading="lazy" alt=""><img src="images/c9c238c7c88a1c75.jpg" loading="lazy" alt=""><img src="images/b7240037b898e672.jpg" loading="lazy" alt=""><img src="images/b8344b76581ea216.jpg" loading="lazy" alt=""><img src="images/33d99f63829923d1.jpg" loading="lazy" alt=""><img src="images/d0862d1af0a29b12.jpg" loading="lazy" alt=""><img src="images/267bbf61b6331d3f.jpg" loading="lazy" alt=""><img src="images/10257dff648c2746.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 11장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 891</span>
+      <span class="metric">💬 48</span>
+      
+      <span class="metric date">2026-04-15</span>
+    </div>
+    <div class="caption">crew @saunasim 의 기록<br><br>📍 삼호궁전사우나, 서울 양재<br>-정통 참나무 불가마와 이색 찜질 시설.<br>-’궁전‘이라는 이름답게 입구부터 내부까지 이어지는 독특하고 레트로한 무드.<br><br>💡<br>-돌구슬 구덩이 루틴: 이곳의 시그니처! 뜨끈한 돌구슬 속에 몸을 파묻으면 땀샘이 즉각 반응해요. 효소 찜질 부럽지 않은 디톡스 효과를 경험해보세요.<br>-불멍 타임: 참나무가 타오르는 불가마 앞이 명당입니다. 단, 화력이 강하니 수건으로 얼굴을 보호하는 것은 필수!</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DXJYQIlFHdu/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#4</div>
+  <div class="media"><div class="carousel"><img src="images/033574309d482e50.jpg" loading="lazy" alt=""><img src="images/7ff05d6c07cebaa2.jpg" loading="lazy" alt=""><img src="images/f6a2a41ecae79166.jpg" loading="lazy" alt=""><img src="images/275b4505f6415319.jpg" loading="lazy" alt=""><img src="images/239840fbee304b96.jpg" loading="lazy" alt=""><img src="images/91552016c9149141.jpg" loading="lazy" alt=""><img src="images/b68a239043e7a62c.jpg" loading="lazy" alt=""><img src="images/36b6c7922b86e4d4.jpg" loading="lazy" alt=""><img src="images/e04fd319ab0e3537.jpg" loading="lazy" alt=""><video src="images/a6c76eb62317d98a.mp4" controls preload="metadata" playsinline></video><img src="images/531c037a9949fe2a.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 11장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 770</span>
+      <span class="metric">💬 27</span>
+      
+      <span class="metric date">2026-01-28</span>
+    </div>
+    <div class="caption">SMCC @seoulmorningcoffeeclub와 @mondaysauna가 함께한 사우나 에스프레소 런.<br><br>crew @saunasim &amp; @editor_gieun 의 기록<br><br>📍 클럽케이서울, 서울 선릉 -선릉역 인근, 피트니스와 사우나, 카페 등이 결합된 복합 문화 공간. <br>-업무와 미팅이 가능한 카페/라운지가 연결된 독특한 구조<br><br>💡<br>-선정릉 한 바퀴 러닝 후 방문하면 가장 완벽한 코스<br>-남성,여성 이용객 수건 2장 제한 등 엄격하고 청결한 운영 관리<br>-열탕 42-43, 온탕 39-40, 안마탕 38-39, 냉탕 18-20</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DUCOa9OE1OR/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#5</div>
+  <div class="media"><div class="carousel"><img src="images/8ce5603da6523d96.jpg" loading="lazy" alt=""><video src="images/f045e8c7ae37661c.mp4" controls preload="metadata" playsinline></video><img src="images/5cc2ff38023aaed7.jpg" loading="lazy" alt=""><img src="images/1d5fe596b1e512b2.jpg" loading="lazy" alt=""><img src="images/285b9959e18dd2d5.jpg" loading="lazy" alt=""><img src="images/ff31fafcdddce8a1.jpg" loading="lazy" alt=""><img src="images/7638d98b0348cea4.jpg" loading="lazy" alt=""><img src="images/c092aca2812e2431.jpg" loading="lazy" alt=""><img src="images/4dbab10495fef76a.jpg" loading="lazy" alt=""><img src="images/eafed6dcc7c54bd6.jpg" loading="lazy" alt=""><img src="images/1b254af439c015c1.jpg" loading="lazy" alt=""><img src="images/f1e1fe7bbcfbd9bf.jpg" loading="lazy" alt=""><img src="images/aaa45cab1c607092.jpg" loading="lazy" alt=""><img src="images/dbc0f122a7e07c1e.jpg" loading="lazy" alt=""><img src="images/3c4e482122466fbc.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 15장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 398</span>
+      <span class="metric">💬 28</span>
+      
+      <span class="metric date">2026-05-26</span>
+    </div>
+    <div class="caption">crew @saunasim 의 기록<br><br>📍사우나십 SAUNASHIP<br><br>-도심 속 진짜 핀란드 바이브: 일본식 ’토토노이‘나 엄격한 규칙의 명상 사우나와는 결이 다른, 핀란드 현지의 자유롭고 편안한 사우나 문화를 서울 한복판 합정동 골목에서 그대로 재현했어요.<br><br>-사우나로 이어지는 느슨한 연대: 사회적 허물과 옷을 조금 내려놓고 함께 땀 흘리며, 처음 본 사람과도 자연스럽게 대화하고 웃을 수 있는 웰니스 커뮤니티 ’사우나십(SAUNASHIP)‘의 메인 무대입니다.<br><br>💡<br><br>-혼자여도 걱정 없는 셰어링 문화: 외향적인 사람도, 내성적인 사람도 ’사우나심‘ 하나로 평등해지는 곳입니다. 핫걸 핫보이가 아니어도, 푸근한 마음과 몸만 있다면 누구나 편안하게 도심 속 웰니스 페스티벌을 즐길 수 있습니다.<br><br>@saunaship with @arwe.official <br>사우나심정 @saunasim @saunajung <br>윌딘 @washiiness @tomost_dada <br><br>-6월 말 다음 SAUNASHIP이 열립니다. 많은 관심 부탁드립니다.</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DYzFNvflFln/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#6</div>
+  <div class="media"><div class="carousel"><img src="images/d8c2a8e4ab2f6ad7.jpg" loading="lazy" alt=""><img src="images/b91011edaad03b38.jpg" loading="lazy" alt=""><img src="images/b23e67666ca145f4.jpg" loading="lazy" alt=""><img src="images/1b66a9c49cdc4f9a.jpg" loading="lazy" alt=""><video src="images/d9422132be769c0e.mp4" controls preload="metadata" playsinline></video><img src="images/bbafec52bd90962c.jpg" loading="lazy" alt=""><img src="images/fa392fe0b58c106e.jpg" loading="lazy" alt=""><img src="images/f218f2c7d0630cf7.jpg" loading="lazy" alt=""><video src="images/ea76644b28c3d2d5.mp4" controls preload="metadata" playsinline></video><img src="images/f2dbc4a01193c991.jpg" loading="lazy" alt=""><img src="images/85d0aa46c4b1f28b.jpg" loading="lazy" alt=""><img src="images/a4b3bc71ac4111bc.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 12장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 291</span>
+      <span class="metric">💬 9</span>
+      
+      <span class="metric date">2026-02-21</span>
+    </div>
+    <div class="caption">crew @sauansim 의 기록 <br><br>@hibrow_official와 @saunajung이 함께한 양평 사우나 팝업. 사우나심정의 핀란드 사우나와 리추얼 디렉터 레드가 준비한 럭킹 &amp; 싱잉볼 명상 프로그램이 함께했습니다.</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DVA6M3IDyhS/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#7</div>
+  <div class="media"><div class="carousel"><img src="images/a0d51d2e84b8ab62.jpg" loading="lazy" alt=""><img src="images/f3f40595444b0a14.jpg" loading="lazy" alt=""><img src="images/f72c500485fd3933.jpg" loading="lazy" alt=""><img src="images/a74c7368df21a6ee.jpg" loading="lazy" alt=""><video src="images/8480d5b8f628f435.mp4" controls preload="metadata" playsinline></video><img src="images/882010baa8af358c.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 6장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 215</span>
+      <span class="metric">💬 35</span>
+      
+      <span class="metric date">2026-01-16</span>
+    </div>
+    <div class="caption">사우나 팝업 SAUNA POPUP<br><br>✨사우나심정X하이브로우X레드✨<br>⏰26년 2월 7일 <br>📍양평 하이브로우 타운<br><br>이번 사우나 이벤트는 사우나와 함께 할 수 있는 웰니스까지 같이 진행이 됩니다.<br>메인 프로그램<br>핀란드식 사우나🧖🏻‍♀️ + 싱잉볼 명상 🧘‍♂️<br>사우나를 통한 이완 + 싱잉볼의 깊은 이완 = 사완을 경험해보세요! (☺️)<br>+ 실리콘밸리에서는 뜨고있는 러킹도 진행 예정! 🚶‍♂️ 🎒<br><br>예약 방법, 금액, 타임테이블 등<br>더 자세한 내용은 곧 추가 포스팅을 통해 안내드릴 예정입니다!<br>캘린더에 표시부터 하세요!! 🔥<br><br><span class="tag">#사우나</span> <span class="tag">#핀란드사우나</span> <span class="tag">#싱잉볼명상</span> <span class="tag">#웰니스</span> <span class="tag">#하이브로우</span></div>
+    <div class="footer">
+      <span class="owner">@saunajung</span>
+      <a class="link" href="https://www.instagram.com/p/DTlzR4mkp0W/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#8</div>
+  <div class="media"><div class="carousel"><img src="images/67c3cc78d734058e.jpg" loading="lazy" alt=""><img src="images/5fa450556f764f08.jpg" loading="lazy" alt=""><img src="images/8c99219f77dff5da.jpg" loading="lazy" alt=""><img src="images/9d6656790a5c432a.jpg" loading="lazy" alt=""><img src="images/cfe6b3464cd2fc56.jpg" loading="lazy" alt=""><img src="images/41d54bc8a456c84a.jpg" loading="lazy" alt=""><img src="images/b09aac2ef588f4e5.jpg" loading="lazy" alt=""><img src="images/938b02925ce1f0d7.jpg" loading="lazy" alt=""><img src="images/3420d0cc9fcf2d53.jpg" loading="lazy" alt=""><img src="images/e451eaebe4d632ab.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 10장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 207</span>
+      <span class="metric">💬 35</span>
+      
+      <span class="metric date">2026-03-21</span>
+    </div>
+    <div class="caption">crew @saunasim 의 기록<br><br>📍 세현 사우나, 인천 미추홀구<br>정겨운 동네 사랑방 분위기.<br><br>💡<br>-본질에 충실한 온도: ”요즘 사우나 미지근해“라는 편견을 깨는 화끈한 건식·습식 사우나.<br>-일본식 수조 구조: 중앙에서 물을 떠서 씻어내는 유니크한 내부 구조로 이국적인 경험 제공.</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DWIU1Fxj_Lm/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#9</div>
+  <div class="media"><div class="carousel"><img src="images/a1046bc875a2105a.jpg" loading="lazy" alt=""><img src="images/ed020a3881693b18.jpg" loading="lazy" alt=""><img src="images/596106ecbd3b8f70.jpg" loading="lazy" alt=""><img src="images/5cebfe82ab217e20.jpg" loading="lazy" alt=""><img src="images/067102ef5fc26527.jpg" loading="lazy" alt=""><img src="images/94dbf3886aa2340b.jpg" loading="lazy" alt=""><img src="images/3939476af2be6fba.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 7장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 219</span>
+      <span class="metric">💬 17</span>
+      
+      <span class="metric date">2026-01-27</span>
+    </div>
+    <div class="caption">하이브로우타운에서 열리는<br>두 번째 사우나 팝업. 🧖🧖‍♀️<br><br>사우나심정의 핀란드 사우나와<br>리추얼 디렉터 레드가 준비한<br>럭킹 &amp; 싱잉볼 명상 프로그램.<br>(@saunasim @saunajung / @bbiddak_man)<br><br>자연 속에서 몸을 쓰고,<br>쉬며 웰니스를 경험해보세요.<br><br>♨️ 예약 방법<br>두 가지 타입의 프로그램 중 선택 후<br>프로필 링크 내 구글폼 작성 <br><br>♨️ 참가비<br>사전 온라인 신청 25,000원<br>현장 결제 40,000원<br><br>♨️ 안내 사항<br>•프로그램별 준비물 사전 확인 필수<br>•샤워실 구비 / 주차 가능<br>•빅웨이브 사우나 굿즈 &amp; 의류 판매 (@bigwave_collective)<br><br>날짜 : 2026년 2월 7일 토요일<br>장소 : 양평군 서종면 소나기마을길30, 하이브로우타운<br><br><span class="tag">#하이브로우</span> <span class="tag">#사우나심정</span> <span class="tag">#리추얼디렉터레드</span> <span class="tag">#웰니스</span> <span class="tag">#핀란드사우나</span></div>
+    <div class="footer">
+      <span class="owner">@hibrow_official</span>
+      <a class="link" href="https://www.instagram.com/p/DUAZFcLEZ2C/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="card">
+  <div class="rank">#10</div>
+  <div class="media"><div class="carousel"><video src="images/acac21eae085b84b.mp4" controls preload="metadata" playsinline></video><img src="images/23da95982b09f632.jpg" loading="lazy" alt=""><video src="images/5fc01076e185333d.mp4" controls preload="metadata" playsinline></video><video src="images/fbd16089b17411fc.mp4" controls preload="metadata" playsinline></video><video src="images/668818a8f71b0131.mp4" controls preload="metadata" playsinline></video><video src="images/f5d3d31c45311fc8.mp4" controls preload="metadata" playsinline></video><img src="images/da64580675d11e79.jpg" loading="lazy" alt=""><img src="images/a323163d136e4bb8.jpg" loading="lazy" alt=""><img src="images/d1f92ebd015be603.jpg" loading="lazy" alt=""><img src="images/497f110abff3cfdc.jpg" loading="lazy" alt=""><img src="images/e942379540f01477.jpg" loading="lazy" alt=""><img src="images/d63b94589925b14e.jpg" loading="lazy" alt=""><img src="images/8b8961153714f02c.jpg" loading="lazy" alt=""><img src="images/c59a3a866fd5fe22.jpg" loading="lazy" alt=""><img src="images/aacd6b723501c2ec.jpg" loading="lazy" alt=""><img src="images/df823e39f6c69347.jpg" loading="lazy" alt=""><img src="images/ea2896db1681ffea.jpg" loading="lazy" alt=""></div><div class="badge">캐러셀 · 17장</div></div>
+  <div class="meta">
+    <div class="metrics">
+      <span class="metric likes">❤ 211</span>
+      <span class="metric">💬 10</span>
+      
+      <span class="metric date">2026-03-04</span>
+    </div>
+    <div class="caption">crew @saunasim 의 기록<br><br>📍 Othership, 토론토 (Adelaide &amp; Yorkville)<br><br>-Adelaide: 첫 번째 스튜디오로, 도심 접근성이 좋고 콤팩트하며 밀도 있는 클래스 경험을 제공.<br>-Yorkville: 공간이 약 1.5배 더 넓으며, 아이스배스의 온도 옵션(4, 6, 8, 10도)을 다양화하여 숙련도에 따라 선택할 수 있는 구조.<br><br>-Othership 특징<br>사우나-아이스배스-휴식, 3라운드 구성의 가이드 사우나 프로그램<br>공간의 분위기를 압도하는 고음질 사운드와 아로마 향기<br>4도부터 10도까지 세분화된 아이스배스 (요크빌 지점 강추)<br>낯선 이와 팀이 되어 응원하는 소셜 웰니스 문화<br><br>💡 <br>-처음이라면: 가이드 클래스를 꼭 예약하세요. 마스터의 리딩에 따라 호흡만 해도 깊은 휴식이 가능합니다.<br>-지점 선택: 아늑하고 클래식한 분위기를 원하면 Adelaide, 더 넓고 다양한 온도의 냉탕을 즐기려면 Yorkville을 추천해요.</div>
+    <div class="footer">
+      <span class="owner">@mondaysauna</span>
+      <a class="link" href="https://www.instagram.com/p/DVdPVeBjz4x/" target="_blank" rel="noopener">원본 보기 ↗</a>
+    </div>
+  </div>
+</article>
+
+  </div>
+</section>
+
+</div>
+</body>
+</html>
+
